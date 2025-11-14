@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Details - Training Diary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <!-- Responsive header: stacks on mobile, row on sm+ -->
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center">
+                <!-- Title and date -->
+                <div class="text-center sm:text-left">
+                    <h1 id="day-title" class="text-2xl sm:text-3xl font-bold text-gray-900">Loading...</h1>
+                    <p id="day-date" class="mt-1 text-md sm:text-lg text-gray-600">Loading date...</p>
+                </div>
+                <!-- Back Button -->
+                <a href="index.html" class="w-full sm:w-auto mt-4 sm:mt-0 inline-block bg-blue-600 text-white px-4 py-2 rounded-lg font-medium shadow-sm hover:bg-blue-700 transition-colors text-center">
+                    &larr; Back to Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+
+            <!-- Topics Covered -->
+            <div>
+                <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">Topics Covered</h2>
+                <ul id="topics-list" class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Loading topics...</li>
+                </ul>
+            </div>
+
+            <hr class="my-8">
+
+            <!-- Daily Diary -->
+            <div>
+                <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">Daily Diary</h2>
+                <p id="diary-entry" class="text-gray-700 leading-relaxed text-md">
+                    Loading diary entry...
+                </p>
+            </div>
+
+            <hr class="my-8">
+
+        </div>
+    </main>
+
+    <!-- Load Data and Fill Page -->
+    <script src="data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get the 'day' parameter from the URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const dayParam = urlParams.get('day');
+            
+            if (!dayParam) {
+                document.getElementById('day-title').textContent = "Error";
+                document.getElementById('day-date').textContent = "No day selected. Please go back to the homepage.";
+                return;
+            }
+
+            // Find the data for the corresponding day
+            // Note: dayParam is a string, day.day is a number, hence ==
+            const dayData = trainingData.find(d => d.day == dayParam);
+
+            if (!dayData) {
+                document.getElementById('day-title').textContent = "Error";
+                document.getElementById('day-date').textContent = "Day not found.";
+                return;
+            }
+
+            // Populate the page
+            document.title = `${dayData.title} - Training Diary`;
+            document.getElementById('day-title').textContent = dayData.title;
+            document.getElementById('day-date').textContent = `${dayData.date} | ${dayData.phase}`;
+
+            // Populate topics
+            const topicsList = document.getElementById('topics-list');
+            topicsList.innerHTML = ''; // Clear loading text
+            dayData.topics.forEach(topic => {
+                const li = document.createElement('li');
+                li.textContent = topic;
+                topicsList.appendChild(li);
+            });
+
+            // Populate diary entry
+            document.getElementById('diary-entry').textContent = dayData.diaryPlaceholder;
+
+            // Populate project
+            document.getElementById('project-title').textContent = dayData.miniProjectTitle;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Diary (TR-103) - Rahul Sachdeva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <!-- Responsive header: stacks on mobile, row on medium+ -->
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Left side: Title and subtitle -->
+                <div class="text-center md:text-left">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Training Daily Diary (TR-103)</h1>
+                    <p class="mt-1 text-lg text-gray-600">MERN Stack Full Stack Development</p>
+                </div>
+                <!-- Right side: Your details -->
+                <div class="text-center md:text-right mt-4 md:mt-0">
+                    <p class="text-lg sm:text-xl font-semibold text-gray-800">Rahul Sachdeva</p>
+                    <p class="text-md text-gray-500">URN - 2203536</p>
+                    <p class="text-md text-gray-500">B.Tech. CSE 4th Year</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Day Cards Grid -->
+        <!-- Responsive Grid: 1 col, 2 on sm, 3 on md, 4 on lg, 5 on xl -->
+        <div id="card-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            <!-- Cards will be injected by data.js -->
+            <!-- A phase title (e.g., "Phase 1: Foundations") will be injected here -->
+            <!-- A card will look like this:
+            <a href="details.html?day=1" class="card bg-white p-5 rounded-lg shadow-sm border border-gray-200 block">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-semibold text-blue-600 bg-blue-100 px-2 py-0.5 rounded">Day 1</span>
+                    <span class="text-xs text-gray-500">Fri</span>
+                </div>
+                <h3 class="text-md font-semibold text-gray-900 truncate">HTML & CSS Basics</h3>
+                <p class="text-xs text-gray-500 mt-1">Friday, June 21, 2024</p>
+            </a>
+            -->
+        </div>
+
+    </main>
+
+    <!-- Load Data and Generate Cards -->
+    <script src="data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('card-grid');
+            if (!grid) return;
+
+            // Group data by phase
+            const phases = trainingData.reduce((acc, day) => {
+                const phase = day.phase || 'General'; // Fallback for any missing phase
+                (acc[phase] = acc[phase] || []).push(day);
+                return acc;
+            }, {});
+
+            grid.innerHTML = ''; // Clear grid
+
+            // Loop through phases and create sections
+            for (const phaseName in phases) {
+                // Create a phase title
+                const phaseTitle = document.createElement('h2');
+                phaseTitle.className = 'text-2xl font-semibold text-gray-800 mb-6 col-span-full mt-4';
+                phaseTitle.textContent = phaseName;
+                grid.appendChild(phaseTitle);
+
+                // Create cards for each day in the phase
+                phases[phaseName].forEach(day => {
+                    const card = document.createElement('a');
+                    card.href = `details.html?day=${day.day}`;
+                    card.className = 'card bg-white p-5 rounded-lg shadow-sm border border-gray-200 block';
+                    
+                    card.innerHTML = `
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-semibold text-blue-600 bg-blue-100 px-2 py-0.5 rounded">Day ${day.day}</span>
+                            <span class="text-xs text-gray-500">${day.date.split(',')[0]}</span>
+                        </div>
+                        <h3 class="text-md font-semibold text-gray-900 truncate">${day.title}</h3>
+                        <p class="text-xs text-gray-500 mt-1">${day.date.split(',').slice(1).join(',')}</p>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
